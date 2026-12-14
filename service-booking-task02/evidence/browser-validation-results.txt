@@ -1,0 +1,11 @@
+Browser validation completed with Chromium in a controlled local test harness.
+PASS — booking page and supplied service list loaded.
+PASS — empty form showed four field-specific validation errors and no confirmation.
+PASS — a past date was rejected with an actionable date message.
+PASS — a valid synthetic booking displayed the expected service details and slot.
+PASS — malformed email was rejected with an actionable email message.
+PASS — 390px mobile viewport rendered without horizontal overflow.
+
+Evidence images: 01-booking-form.png, 02-missing-required-fields.png,
+03-past-date-rejected.png, 04-successful-demo-booking.png, 05-mobile-layout.png.
+No real booking was sent or persisted.

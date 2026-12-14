@@ -1,0 +1,44 @@
+
+> service-booking-form-task-02@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: accepts a complete booking using a supplied service
+ok 1 - accepts a complete booking using a supplied service
+  ---
+  duration_ms: 1.434373
+  type: 'test'
+  ...
+# Subtest: rejects missing required fields with actionable messages
+ok 2 - rejects missing required fields with actionable messages
+  ---
+  duration_ms: 0.28505
+  type: 'test'
+  ...
+# Subtest: rejects a past booking date
+ok 3 - rejects a past booking date
+  ---
+  duration_ms: 0.301665
+  type: 'test'
+  ...
+# Subtest: rejects malformed email addresses
+ok 4 - rejects malformed email addresses
+  ---
+  duration_ms: 0.186432
+  type: 'test'
+  ...
+# Subtest: rejects service IDs that are not in the supplied list
+ok 5 - rejects service IDs that are not in the supplied list
+  ---
+  duration_ms: 0.193732
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 81.35862

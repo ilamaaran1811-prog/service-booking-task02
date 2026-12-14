@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local demonstration of a validated service booking form using synthetic practice data.">
+  <title>Service Desk — Book a service</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script defer src="./js/validation.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Service Desk home">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span class="brand-copy"><strong>service<span>desk</span></strong><small>BOOKING EXPERIENCE</small></span>
+    </a>
+    <div class="header-note"><span class="status-dot"></span> DEMO ENVIRONMENT <span class="header-divider">/</span> TASK 02</div>
+  </header>
+
+  <main id="top">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow"><span>01</span> SIMPLE. CLEAR. CONFIRMED.</div>
+      <h1 id="page-title">Book a service<br><em>in a few steps.</em></h1>
+      <p class="intro-copy">Choose an available service, tell us where to reach you, and select your preferred date. This is a simulated booking flow using fictional practice data.</p>
+      <div class="trust-row"><span class="check-icon">✓</span> No payment required <span class="trust-separator">·</span> No real booking is created</div>
+    </section>
+
+    <section class="booking-layout" aria-label="Booking form and selected service">
+      <div class="form-card">
+        <div class="card-heading">
+          <div><span class="section-kicker">YOUR DETAILS</span><h2>Booking information</h2></div>
+          <span class="step-count">STEP 01 <b>OF 01</b></span>
+        </div>
+
+        <div id="form-alert" class="form-alert" role="alert" aria-live="assertive" hidden>
+          <strong>Please review the highlighted fields.</strong>
+          <ul id="form-alert-list"></ul>
+        </div>
+
+        <form id="booking-form" novalidate>
+          <div class="field-block">
+            <label for="service_id">Select a service <span class="required">*</span></label>
+            <select id="service_id" name="service_id" required aria-describedby="service_id-error">
+              <option value="">Loading available services…</option>
+            </select>
+            <small class="field-hint">Select one of the supplied practice services.</small>
+            <small class="field-error" id="service_id-error"></small>
+          </div>
+
+          <div class="field-grid">
+            <div class="field-block">
+              <label for="customer_name">Your name <span class="required">*</span></label>
+              <input id="customer_name" name="customer_name" type="text" autocomplete="name" placeholder="e.g. Alex Demo" maxlength="80" required aria-describedby="customer_name-error">
+              <small class="field-error" id="customer_name-error"></small>
+            </div>
+            <div class="field-block">
+              <label for="email">Email address <span class="required">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.test" maxlength="254" required aria-describedby="email-error">
+              <small class="field-error" id="email-error"></small>
+            </div>
+          </div>
+
+          <div class="field-grid field-grid-lower">
+            <div class="field-block">
+              <label for="booking_date">Preferred date <span class="required">*</span></label>
+              <input id="booking_date" name="booking_date" type="date" required aria-describedby="booking_date-error">
+              <small class="field-error" id="booking_date-error"></small>
+            </div>
+            <div class="field-block">
+              <label for="available_slot">Available time</label>
+              <div class="slot-display"><span class="slot-icon" aria-hidden="true">◷</span><input id="available_slot" name="available_slot" type="text" value="Choose a service first" readonly aria-describedby="slot-note"></div>
+              <small class="field-hint" id="slot-note">Time is taken from the selected service record.</small>
+            </div>
+          </div>
+
+          <div class="field-block optional-block">
+            <label for="notes">Additional notes <span class="optional">OPTIONAL</span></label>
+            <textarea id="notes" name="notes" rows="3" maxlength="300" placeholder="Add any details that may help (up to 300 characters)."></textarea>
+          </div>
+
+          <div class="form-footer">
+            <p><span class="required">*</span> Required fields</p>
+            <button class="submit-button" id="submit-button" type="submit" disabled>Confirm demo booking <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+
+        <section id="success-panel" class="success-panel" role="status" aria-live="polite" hidden>
+          <div class="success-symbol" aria-hidden="true">✓</div>
+          <div><span class="section-kicker">FORM VALIDATED</span><h2>Looks good, <span id="success-name">there</span>.</h2><p id="success-summary"></p><p class="demo-disclaimer">Demo only — no data was sent or saved to a server.</p><button type="button" id="book-another" class="text-button">Create another test booking ↗</button></div>
+        </section>
+      </div>
+
+      <aside class="summary-card" aria-label="Service information">
+        <div class="summary-top"><span class="section-kicker">YOUR SELECTION</span><div class="summary-art" aria-hidden="true"><span></span><span></span><span></span></div></div>
+        <h2>A clear plan<br>starts here.</h2>
+        <p class="summary-copy">Your selected service details will appear below.</p>
+        <div class="selected-service" id="selected-service" aria-live="polite">
+          <div class="service-placeholder"><span class="placeholder-icon">＋</span><span>Select a service to see its details</span></div>
+        </div>
+        <div class="summary-rule"></div>
+        <div class="summary-facts"><div><span class="fact-icon">◷</span><span><b>Available time</b><small id="summary-slot">Not selected</small></span></div><div><span class="fact-icon">▤</span><span><b>Booking type</b><small>Practice simulation</small></span></div></div>
+        <div class="privacy-note"><span aria-hidden="true">ⓘ</span><p>Use fictional details only. This demo validates your entries in the browser and does not contact a provider.</p></div>
+      </aside>
+    </section>
+
+    <footer class="page-footer"><span>© SERVICE DESK <b>·</b> SIMULATED PROJECT</span><span>BUILT FOR LEARNING <b>·</b> TASK 02</span></footer>
+  </main>
+</body>
+</html>

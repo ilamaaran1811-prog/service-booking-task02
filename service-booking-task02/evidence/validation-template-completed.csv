@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"Accept valid service, customer name, email and future date; show confirmation.","Confirmation shown for SERVICE-0001 / Sample A at 11:00; 84 minutes; 306 price units.",PASS,evidence/04-successful-demo-booking.png
+T02,Missing or empty input,"Reject submit and show actionable errors for all missing required fields.","Four errors shown: choose a service; enter your name; enter your email address; choose a booking date. No confirmation.",PASS,evidence/02-missing-required-fields.png
+T03,Constraint violation,"Reject a past date and explain that today or a future date is required.","Past date field highlighted with 'Choose today or a future date.' No confirmation.",PASS,evidence/03-past-date-rejected.png
+T04,Malformed email,"Reject malformed email and display a corrective email-format message.","Email field displayed 'Enter a valid email address, such as alex@example.test.' No confirmation.",PASS,Verified in browser automation; see VALIDATION_REPORT.md
+T05,Unknown service ID,"Reject service IDs not found in the supplied service list.","Validation function returned an unknown-service error; automated unit test passed.",PASS,tests/validation.test.js

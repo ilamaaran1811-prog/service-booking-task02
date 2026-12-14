@@ -1,0 +1,9 @@
+{
+  "name": "service-booking-form-task-02",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A client-side service booking form with validation, built using supplied synthetic SWYNEX practice data.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
